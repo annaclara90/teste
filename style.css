@@ -1,0 +1,621 @@
+/* -------------------------------------- */
+/* 1. Variáveis CSS (Cores e Fontes WePink) */
+/* -------------------------------------- */
+:root {
+    --primary-pink: #FF0099;; /* Rosa Principal (Hot Pink) - para CTAs, títulos importantes */
+    --secondary-pink: #ffffff; /* Rosa Secundário (Claro) - para fundos leves, detalhes */
+    --light-pink-bg: #ffffff; a Muito Claro - para seções de fundo */
+    --dark-text: #333333; /* Texto Escuro Principal */
+    --white-text: #FFFFFF; /* Texto Branco */
+    --dark-bg: #ED1E79; /* Fundo Escuro para contraste (rodapé, depoimentos) */
+    --accent-color: #ff00b3; /* Cor de Acento (um rosa mais forte) */
+
+    --font-heading: 'Playfair Display', serif; /* Fonte para títulos maiores */
+    --font-body: 'Poppins', sans-serif; /* Fonte para textos gerais */
+
+    --spacing-lg: 80px;
+    --spacing-md: 40px;
+    --spacing-sm: 20px;
+}
+
+/* -------------------------------------- */
+/* 2. Reset Básico e Estilos Globais    */
+/* -------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--dark-text);
+    background-color: var(--secondary-pink); /* Fundo geral da página */
+    scroll-behavior: smooth; /* Rolagem suave para âncoras */
+    overflow-x: hidden; /* Evita scroll horizontal em mobile */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+.section {
+    padding: var(--spacing-lg) 0;
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.8em;
+    color: var(--primary-pink);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* Fundos de Seção */
+.light-bg {
+    background-color: var(--light-pink-bg);
+}
+
+.dark-bg {
+    background-color: var(--dark-bg);
+    color: var(--white-text);
+}
+
+.dark-bg .section-title {
+    color: var(--white-text);
+}
+
+.light-pink-bg {
+    background-color: var(--secondary-pink);
+}
+
+.white-text {
+    color: var(--white-text);
+}
+
+.large-text {
+    font-size: 1.2em;
+    margin-bottom: var(--spacing-md);
+}
+
+/* -------------------------------------- */
+/* 3. Estilos de Botões (CTA)             */
+/* -------------------------------------- */
+.btn-cta, .btn-small {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: var(--spacing-sm);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    border-radius: 50px; /* Bordas arredondadas para estilo WePink */
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-cta {
+    background-color: var(--primary-pink);
+    color: var(--white-text);
+    font-size: 1.1em;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+}
+
+.btn-cta:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+}
+
+.btn-small {
+    background-color: var(--primary-pink);
+    color: var(--white-text);
+    font-size: 0.9em;
+    padding: 8px 18px;
+    border-radius: 5px;
+}
+
+.btn-small:hover {
+    background-color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+/* -------------------------------------- */
+/* 4. Seção Hero (Dobra Principal)        */
+/* -------------------------------------- */
+#hero-section {
+    background-color: var(--white-text); /* Fundo branco para o hero */
+    padding: var(--spacing-lg) 0;
+    min-height: 90vh; /* Quase 100% da altura da tela */
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden; /* Garante que a imagem não vaze */
+}
+
+#hero-section .hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    gap: var(--spacing-md);
+    position: relative; /* Para z-index do logo */
+}
+
+.logo {
+    position: absolute;
+    top: 0; /* Ajuste se quiser no topo exato */
+    left: var(--spacing-sm);
+    max-width: 150px;
+    z-index: 10;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 50%;
+    z-index: 2; /* Para garantir que o texto esteja sobre a imagem de fundo se houver */
+}
+
+.hero-text h1 {
+    font-family: var(--font-heading);
+    font-size: 3.8em;
+    line-height: 1.1;
+    color: var(--dark-text); /* Cor do texto principal */
+    margin-bottom: var(--spacing-sm);
+    text-align: left;
+}
+
+.hero-text p {
+    font-size: 1.3em;
+    color: var(--dark-text);
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+}
+
+.hero-image-wrapper {
+    flex: 1;
+    max-width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* Efeito de brilho sutil */
+    box-shadow: 0 0 0 15px rgba(255, 105, 180, 0.1);
+    border-radius: 10px;
+}
+
+.hero-product-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* -------------------------------------- */
+/* 5. Seção de Valores/Diferenciais      */
+/* -------------------------------------- */
+#values-section {
+    background-color: var(--light-pink-bg);
+}
+
+.value-cards {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap; /* Permite quebrar linha em telas menores */
+}
+
+.card {
+    background-color: var(--white-text);
+    padding: var(--spacing-md);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(255, 4, 4, 0.08);
+    flex-basis: calc(33% - var(--spacing-md)); /* 3 cards por linha */
+    max-width: 350px;
+    min-width: 280px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-pink {
+    font-size: 2.5em;
+    color: var(--primary-pink);
+    margin-bottom: var(--spacing-sm);
+}
+
+.card h3 {
+    font-family: var(--font-body);
+    font-size: 1.5em;
+    color: var(--primary-pink);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--dark-text);
+}
+
+/* -------------------------------------- */
+/* 6. Seção de Produtos em Destaque      */
+/* -------------------------------------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsivo, 3 por linha */
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.product-card {
+    background-color: var(--white-text);
+    padding: var(--spacing-md);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(255, 4, 192, 0.15);
+}
+
+.product-image {
+    max-width: 100%;
+    height: 200px; /* Altura fixa para as imagens dos produtos */
+    object-fit: contain; /* Garante que a imagem se ajuste sem cortar */
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-card h3 {
+    font-family: var(--font-body);
+    font-size: 1.3em;
+    color: var(--primary-pink);
+    margin-bottom: 10px;
+}
+
+.product-description {
+    font-size: 0.9em;
+    color: #666;
+    min-height: 40px; /* Garante altura para descrição */
+}
+
+.product-price {
+    display: block;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin: 15px 0;
+}
+
+/* -------------------------------------- */
+/* 7. Seção de Depoimentos                */
+/* -------------------------------------- */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.testimonial-card {
+    background-color: rgba(255, 255, 255, 0.1); /* Fundo translúcido */
+    padding: var(--spacing-md);
+    border-radius: 10px;
+    text-align: center;
+    font-style: italic;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-card p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: var(--white-text);
+}
+
+.testimonial-card cite {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-pink); /* Citar o nome com a cor da marca */
+    font-style: normal;
+}
+
+/* -------------------------------------- */
+/* 8. Seção CTA Newsletter                */
+/* -------------------------------------- */
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: wrap; /* Para mobile */
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 1px solid rgba(151, 32, 32, 0.5);
+    border-radius: 50px;
+    font-size: 1em;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--dark-text);
+    outline: none;
+    min-width: 250px;
+}
+
+.newsletter-form input::placeholder {
+    color: #999;
+}
+
+.newsletter-form button {
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1em;
+    background-color: var(--dark-bg); /* Cor de destaque no botão da newsletter */
+    color: var(--white-text);
+}
+
+.newsletter-form button:hover {
+    background-color: var(--primary-pink);
+    color: var(--white-text);
+}
+
+
+
+
+
+/* -------------------------------------- */
+/* 10. Animações CSS Puro                 */
+/* -------------------------------------- */
+
+/* Animação de Fade In */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+/* Animação Slide Up */
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+    opacity: 0;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+/* Animação Scale (para botões, por exemplo) */
+@keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale {
+    opacity: 0;
+    animation: scaleIn 0.6s ease-out forwards;
+}
+
+/* Atrasos para animações sequenciais */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1s; }
+
+
+/* -------------------------------------- */
+/* 11. Responsividade (Media Queries)   */
+/* -------------------------------------- */
+@media (max-width: 992px) {
+    .section-title {
+        font-size: 2.2em;
+    }
+
+    #hero-section .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-lg);
+    }
+
+    .hero-text, .hero-image-wrapper {
+        max-width: 100%;
+    }
+
+    .hero-text h1, .hero-text p {
+        text-align: center;
+    }
+
+    .logo {
+        position: static; /* Remove posição absoluta para centralizar melhor */
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .value-cards, .product-grid, .testimonials-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .card, .product-card, .testimonial-card {
+        flex-basis: 100%; /* Ocupa largura total em telas menores */
+        max-width: none;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .newsletter-form input {
+        width: 90%;
+        max-width: 350px;
+    }
+    
+    .newsletter-form button {
+        width: 90%;
+        max-width: 350px;
+    }
+
+    .footer-links a {
+        margin: 0 10px;
+        display: block; /* Links em bloco para facilitar o clique */
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .section {
+        padding: var(--spacing-md) 0;
+    }
+
+    .section-title {
+        font-size: 1.8em;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5em;
+    }
+
+    .hero-text p {
+        font-size: 1.1em;
+    }
+
+    .btn-cta {
+        font-size: 0.9em;
+        padding: 10px 20px;
+    }
+}
+
+<style>
+  .wepink-cadastro {
+    background-color: #ff0099;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .wepink-cadastro h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    line-height: 1.5;
+  }
+
+  .wepink-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .wepink-form input {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+  }
+
+  .wepink-form input::placeholder {
+    color: #a3a3a3;
+  }
+
+  .wepink-form button {
+    width: 100%;
+    background-color: #ff0099;
+    color: #ff0099;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .wepink-form button:hover {
+    background-color: #ffe0f0;
+  }
+</style>
+        
+        <p class="follow-prompt animate-fade-in delay-2">siga @wepink.br nas redes!</p>
+    </div>
+</section>
+
+    <footer id="footer-section" class="section dark-bg">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Sobre Nós</a>
+                <a href="#">Contato</a>
+                <a href="#">FAQ</a>
+                <a href="#">Política de Privacidade</a>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 WePink. Todos os direitos reservados. Design by Anna e Sara.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+<footer class="wepink-footer">
+  <div class="footer-links">
+    <h3>wepink</h3>
+    
+  </div>
+
+  <div class="footer-social">
+    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+  </div>
+
+  
+  </div>
+
+  <a href="#topo" class="voltar-topo">↑ voltar ao topo</a>
+
+  <div class="footer-legal">
+    <p>Política de Privacidade | Termos de Uso</p>
+    <p>2025 WePink. Todos os direitos reservados. Design by Anna e Sara | SAVI COSMÉTICOS LTDA | CNPJ: 42.422.967/0001-01</p>
+    <p>Contato: +55 11 99556-4258</p>
+  </div>
+
+  <a href="https://wa.me/5511995564258" class="whatsapp-btn" target="_blank">WhatsApp 💬</a>
+</footer>
+
+<
